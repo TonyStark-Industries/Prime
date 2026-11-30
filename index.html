@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Quieres estar en tu prime?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0b0f;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;padding:24px}
+.pantalla{max-width:640px}
+h1{font-size:clamp(2rem,8vw,4rem);margin:0 0 28px;line-height:1.05}
+p{font-size:clamp(1.2rem,4vw,1.8rem);margin:0 0 28px}
+.botones{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-weight:800;font-size:1.3rem;padding:14px 38px;border:0;border-radius:8px;cursor:pointer}
+button:active{transform:scale(.96)}
+.si{background:#22c55e;color:#000}
+.no{background:#ef4444;color:#fff}
+.otra{background:#fff;color:#000}
+[hidden]{display:none!important}
+.tiembla h1{animation:temblor .15s infinite}
+@keyframes temblor{0%{translate:0 0}25%{translate:-6px 4px}50%{translate:5px -5px}75%{translate:-4px -3px}100%{translate:0 0}}
+@media (prefers-reduced-motion:reduce){.tiembla h1{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="pantalla" id="pregunta">
+  <h1>¿Quieres estar en tu prime?</h1>
+  <div class="botones">
+    <button class="si" id="btn-si">Sí</button>
+    <button class="no" id="btn-no">No</button>
+  </div>
+</div>
+
+<div class="pantalla tiembla" id="res-no" hidden>
+  <h1>Sigue siendo mediocre xd</h1>
+  <button class="otra" data-volver>Volver a intentar</button>
+</div>
+
+<div class="pantalla tiembla" id="res-si" hidden>
+  <h1>¡Bien! 💪</h1>
+  <p>Haz 100 sentadillas, 100 lagartijas y dame 1000 pesos ahorita.</p>
+  <button class="otra" data-volver>Volver a intentar</button>
+</div>
+
+<audio id="gemi2" src="gemi2.mp3" preload="auto" loop></audio>
+<audio id="saturada" src="saturada.mp3" preload="auto" loop></audio>
+
+<script>
+var pantallas = ["pregunta", "res-no", "res-si"].map(function(id){ return document.getElementById(id); });
+var gemi2 = document.getElementById("gemi2"), saturada = document.getElementById("saturada");
+
+function mostrar(i, sonido){
+  pantallas.forEach(function(p, j){ p.hidden = j !== i; });
+  gemi2.pause(); saturada.pause();
+  if (sonido){ sonido.currentTime = 0; sonido.play().catch(function(){}); }
+}
+document.getElementById("btn-si").addEventListener("click", function(){ mostrar(2, gemi2); });
+document.getElementById("btn-no").addEventListener("click", function(){ mostrar(1, saturada); });
+document.querySelectorAll("[data-volver]").forEach(function(b){
+  b.addEventListener("click", function(){ mostrar(0); });
+});
+</script>
+</body>
+</html>
